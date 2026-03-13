@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MP2I Informatique — 1.1 Algorithmes et Programmes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;700;800&family=JetBrains+Mono:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="glow-orb orb1"></div>
+<div class="glow-orb orb2"></div>
+
+<div class="page">
+
+  <!-- HEADER -->
+  <header>
+    <div class="breadcrumb">
+      MP2I / MPI — Informatique
+      <span>›</span> 1. Méthodes de programmation
+      <span>›</span> 1.1 Algorithmes et programmes
+    </div>
+    <h1>Algorithmes<br>et <em>Programmes</em></h1>
+    <p class="subtitle">Paradigmes de programmation, validité des algorithmes, complexité et représentation des flottants — les fondations de l'informatique théorique et pratique.</p>
+    <div class="tag-row">
+      <a href="#card1" class="tag tag-green" onclick="openAndScroll('card1')">S1 — Premier semestre</a>
+      <a href="#card3" class="tag tag-blue" onclick="openAndScroll('card3')">C &amp; OCaml</a>
+      <a href="#card2" class="tag tag-pink" onclick="openAndScroll('card2')">Algorithmique</a>
+      <a href="https://prepas.org/ups.php?document=73" class="tag tag-yellow" target="_blank" rel="noopener noreferrer">Programme officiel 2021 ↗</a>
+    </div>
+  </header>
+
+  <!-- PROGRESS -->
+  <div class="progress-header">
+    <div class="progress-info"><strong>Progression</strong><br>Section 1.1</div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="progressFill" style="width:0%"></div>
+    </div>
+    <div class="progress-info" id="progressText" style="text-align:right;">0 / 5 vus</div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       SECTION 1 : PROGRAMME OFFICIEL (NOTIONS)
+  ════════════════════════════════════════════════ -->
+  <div class="section-card" id="card1">
+    <div class="section-header" onclick="toggleCard('card1')">
+      <div class="section-number">01</div>
+      <div class="section-title">Notions du programme officiel</div>
+      <div class="section-chevron"></div>
+    </div>
+    <div class="section-body">
+      <p style="margin-top:14px;">Le tableau ci-dessous reprend <strong>exactement</strong> les notions et commentaires du programme officiel (<a href="https://prepas.org/ups.php?document=73" target="_blank" rel="noopener noreferrer">BO 2021</a>) pour la section 1.1.</p>
+      <table class="notion-table">
+        <thead>
+          <tr>
+            <th>Notion</th>
+            <th>Commentaires</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="notion-name">Notion de programme comme mise en œuvre d'un algorithme<br><br>Paradigme impératif structuré, déclaratif fonctionnel, logique</td>
+            <td class="notion-comment">On ne présente pas de théorie générale sur les paradigmes de programmation ; on se contente d'observer les paradigmes employés sur des exemples. La notion de saut inconditionnel (<code>goto</code>) est hors programme. On mentionne le paradigme logique uniquement à l'occasion de la présentation des bases de données.</td>
+          </tr>
+          <tr>
+            <td class="notion-name">Caractère compilé ou interprété d'un langage</td>
+            <td class="notion-comment">Transformation d'un fichier texte source en un fichier objet puis en un fichier exécutable. Différence entre fichiers d'interface et fichiers d'implémentation.</td>
+          </tr>
+          <tr>
+            <td class="notion-name">Représentation des flottants<br>Problèmes de précision des calculs flottants</td>
+            <td class="notion-comment">On illustre l'impact de la représentation par des exemples de divergence entre le calcul théorique d'un algorithme et les valeurs calculées par un programme. Les comparaisons entre flottants prennent en compte la précision.</td>
+          </tr>
+          <tr>
+            <td class="notion-name">Terminaison, Correction partielle, Correction totale, Variant, Invariant</td>
+            <td class="notion-comment">La correction est partielle quand le résultat est correct lorsque l'algorithme s'arrête ; la correction est totale si elle est partielle et si l'algorithme termine.</td>
+          </tr>
+          <tr>
+            <td class="notion-name">Analyse de la complexité d'un algorithme<br>Complexité dans le pire cas, dans le cas moyen<br>Notion de coût amorti</td>
+            <td class="notion-comment">On limite l'étude de la complexité dans le cas moyen et du coût amorti à quelques exemples simples.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       SECTION 2 : COURS THÉORIQUE
+  ════════════════════════════════════════════════ -->
+  <div class="section-card" id="card2">
+    <div class="section-header" onclick="toggleCard('card2')">
+      <div class="section-number">02</div>
+      <div class="section-title">Rappels de cours</div>
+      <div class="section-chevron"></div>
+    </div>
+    <div class="section-body">
+
+      <!-- 2.1 Paradigmes -->
+      <div class="section-label">2.1 — Paradigmes de programmation</div>
+      <p>Un <strong>algorithme</strong> est une suite finie d'instructions non ambiguës permettant de résoudre un problème. Un <strong>programme</strong> est la mise en œuvre concrète d'un algorithme dans un langage de programmation donné.</p>
+
+      <div class="paradigm-grid">
+        <div class="paradigm-card">
+          <div class="paradigm-icon">⚙️</div>
+          <div class="paradigm-name">Impératif structuré</div>
+          <div class="paradigm-desc">On décrit <em>comment</em> faire les calculs : séquences d'instructions, conditions, boucles. L'état de la mémoire évolue au fil de l'exécution.</div>
+          <span class="paradigm-lang">C — langage de prédilection</span>
+        </div>
+        <div class="paradigm-card">
+          <div class="paradigm-icon">λ</div>
+          <div class="paradigm-name">Déclaratif fonctionnel</div>
+          <div class="paradigm-desc">On décrit <em>quoi</em> calculer via des fonctions pures et la récursion. Pas d'effets de bord, l'état mutable est évité autant que possible.</div>
+          <span class="paradigm-lang">OCaml — fonctionnel par défaut</span>
+        </div>
+        <div class="paradigm-card">
+          <div class="paradigm-icon">🗃️</div>
+          <div class="paradigm-name">Logique</div>
+          <div class="paradigm-desc">On exprime des faits et des règles ; le système déduit les réponses. Mentionné uniquement dans le contexte des bases de données (SQL).</div>
+          <span class="paradigm-lang">SQL (Prolog hors programme)</span>
+        </div>
+      </div>
+
+      <div class="alert-block">
+        <span class="alert-icon">⚠️</span>
+        Hors programme : toute théorie générale des paradigmes, la notion de saut inconditionnel (<code>goto</code>).
+      </div>
+
+      <!-- 2.2 Compilé vs Interprété -->
+      <div class="section-label">2.2 — Compilé vs interprété</div>
+      <div class="theory-block">
+        <div class="def-title">Chaîne de compilation (C)</div>
+        <p style="margin:0; color:var(--text-dim); font-size:.9rem; line-height:1.7;">
+          <strong>Source (.c)</strong> → préprocesseur → <strong>Objet (.o)</strong> → éditeur de liens → <strong>Exécutable</strong><br>
+          Les fichiers <code>.h</code> (interface) déclarent les types et signatures ; les fichiers <code>.c</code> (implémentation) fournissent les définitions.
+        </p>
+      </div>
+      <div class="theory-block">
+        <div class="def-title">OCaml — compilé ou interprété</div>
+        <p style="margin:0; color:var(--text-dim); font-size:.9rem; line-height:1.7;">
+          OCaml peut être utilisé en mode <strong>interprété</strong> (toplevel, <code>ocaml</code>) ou <strong>compilé</strong> vers du bytecode (<code>ocamlc</code>) ou du code natif (<code>ocamlopt</code>).
+        </p>
+      </div>
+
+      <!-- 2.3 Flottants -->
+      <div class="section-label">2.3 — Représentation des flottants (IEEE 754)</div>
+      <p>Un flottant <strong>double précision</strong> (64 bits) est représenté par : 1 bit de signe, 11 bits d'exposant, 52 bits de mantisse. La précision relative est de l'ordre de 10⁻¹⁶.</p>
+
+      <div class="theory-block">
+        <div class="def-title">Conséquences pratiques</div>
+        <ul class="list" style="margin:0;">
+          <li><strong>Non-associativité</strong> : <code>(a + b) + c ≠ a + (b + c)</code> en général</li>
+          <li><strong>Comparaisons</strong> : ne jamais tester <code>a == b</code> pour des flottants ; utiliser <code>|a - b| &lt; ε</code></li>
+          <li><strong>Accumulation d'erreurs</strong> : les sommes de nombreux termes peuvent diverger du résultat théorique</li>
+        </ul>
+      </div>
+
+      <!-- 2.4 Terminaison & Correction -->
+      <div class="section-label">2.4 — Terminaison, Correction, Variant, Invariant</div>
+
+      <div class="theory-block">
+        <div class="def-title">Correction partielle</div>
+        Si l'algorithme se termine, alors son résultat est correct. (On suppose la terminaison sans la prouver.)
+      </div>
+      <div class="theory-block">
+        <div class="def-title">Correction totale</div>
+        L'algorithme termine <em>et</em> son résultat est correct. = Correction partielle + Terminaison.
+      </div>
+      <div class="theory-block">
+        <div class="def-title">Variant de boucle</div>
+        Expression entière <strong>V</strong>, strictement décroissante et minorée (≥ 0) à chaque itération. Garantit la <strong>terminaison</strong>.
+      </div>
+      <div class="theory-block">
+        <div class="def-title">Invariant de boucle</div>
+        Propriété <strong>P</strong> vraie avant la boucle, qui reste vraie après chaque itération. Garantit la <strong>correction</strong>.
+      </div>
+
+      <div class="success-block">
+        💡 <strong>Méthode :</strong> Pour une boucle <code>while</code>, choisir un invariant décrivant ce qui a été "fait" jusqu'ici, puis montrer qu'il est initialement vrai, préservé, et qu'il implique la postcondition à la sortie.
+      </div>
+
+      <!-- 2.5 Complexité -->
+      <div class="section-label">2.5 — Complexité en temps</div>
+      <p>On mesure le nombre d'<strong>opérations élémentaires</strong> (lectures/écritures mémoire, opérations arithmétiques…) en fonction de la taille <strong>n</strong> de l'entrée.</p>
+
+      <div class="complexity-grid">
+        <div class="complexity-cell">
+          <div class="c-notation">O(1)</div>
+          <div class="c-name">Constant</div>
+          <div class="c-example">accès tableau</div>
+        </div>
+        <div class="complexity-cell">
+          <div class="c-notation">O(log n)</div>
+          <div class="c-name">Logarithmique</div>
+          <div class="c-example">recherche dichotomique</div>
+        </div>
+        <div class="complexity-cell">
+          <div class="c-notation">O(n)</div>
+          <div class="c-name">Linéaire</div>
+          <div class="c-example">parcours de liste</div>
+        </div>
+        <div class="complexity-cell">
+          <div class="c-notation">O(n log n)</div>
+          <div class="c-name">Quasi-linéaire</div>
+          <div class="c-example">tri fusion</div>
+        </div>
+        <div class="complexity-cell">
+          <div class="c-notation">O(n²)</div>
+          <div class="c-name">Quadratique</div>
+          <div class="c-example">tri insertion</div>
+        </div>
+        <div class="complexity-cell">
+          <div class="c-notation">O(2ⁿ)</div>
+          <div class="c-name">Exponentiel</div>
+          <div class="c-example">exploration arbre</div>
+        </div>
+      </div>
+
+      <div class="theory-block">
+        <div class="def-title">Coût amorti</div>
+        Certaines opérations sont parfois coûteuses mais rarement. Le <strong>coût amorti</strong> est le coût moyen par opération sur une séquence. <em>Exemple :</em> redimensionnement d'un tableau dynamique (push_back) — coût amorti O(1) même si un redimensionnement coûte O(n).
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       SECTION 3 : EXEMPLES DE CODE
+  ════════════════════════════════════════════════ -->
+  <div class="section-card" id="card3">
+    <div class="section-header" onclick="toggleCard('card3')">
+      <div class="section-number">03</div>
+      <div class="section-title">Exemples de code en C et OCaml</div>
+      <div class="section-chevron"></div>
+    </div>
+    <div class="section-body">
+      <p style="margin-top:14px;">Les blocs de code ci-dessous sont <strong>éditables</strong>. Modifiez-les librement et téléchargez-les.</p>
+
+      <!-- Exemple 1: Recherche séquentielle avec invariant -->
+      <h3>① Recherche séquentielle — Invariant de boucle</h3>
+      <p>Trouver si <code>val</code> appartient au tableau <code>t</code> de taille <code>n</code>. <strong>Invariant :</strong> val n'est pas dans t[0..i-1].</p>
+
+      <div id="ex1-tabs" class="code-tabs">
+        <button class="code-tab active-c" onclick="switchTab('ex1', 'c', this)">C</button>
+        <button class="code-tab" onclick="switchTab('ex1', 'ocaml', this)">OCaml</button>
+      </div>
+
+      <div id="ex1-c" class="code-panel active active-c-panel">
+        <div class="code-toolbar">
+          <span class="lang-badge lang-c">C99</span>
+          <span class="toolbar-spacer"></span>
+          <button class="btn btn-run" onclick="runCode('ex1-c')">▶ Simuler</button>
+          <button class="btn btn-dl" onclick="downloadCode('ex1-c', 'recherche.c')">↓ .c</button>
+          <button class="btn btn-reset" onclick="resetCode('ex1-c', 'ex1c')">↺ Reset</button>
+        </div>
+        <textarea class="code-editor" id="ex1-c-editor" spellcheck="false">#include <stdbool.h>
+#include <stddef.h>
+#include <stdio.h>
+
+/*
+ * recherche_seq : cherche val dans t[0..n-1]
+ * Précondition  : n >= 0
+ * Postcondition : retourne true ssi val ∈ {t[0],...,t[n-1]}
+ *
+ * Invariant  : val ∉ t[0..i-1]
+ * Variant    : n - i  (décroit strictement, minoré par 0)
+ */
+bool recherche_seq(int t[], size_t n, int val) {
+    size_t i = 0;
+    while (i < n) {
+        /* Invariant vérifié : val ∉ t[0..i-1] */
+        if (t[i] == val)
+            return true;
+        i++;
+        /* Variant : n-i a bien décru d'une unité */
+    }
+    /* Invariant final : val ∉ t[0..n-1] → Postcondition : false */
+    return false;
+}
+
+/* Complexité : O(n) dans le pire cas, O(1) dans le meilleur */
+int main(void) {
+    int tab[] = {4, 7, 2, 9, 1, 5};
+    size_t n = 6;
+
+    printf("Recherche de 9 : %s\n", recherche_seq(tab, n, 9) ? "trouvé" : "absent");
+    printf("Recherche de 3 : %s\n", recherche_seq(tab, n, 3) ? "trouvé" : "absent");
+    return 0;
+}</textarea>
+        <div class="code-output" id="ex1-c-output">
+          <div class="output-label">sortie simulée</div>
+          <div class="output-content"></div>
+        </div>
+      </div>
+
+      <div id="ex1-ocaml" class="code-panel active-ocaml-panel">
+        <div class="code-toolbar">
+          <span class="lang-badge lang-ocaml">OCaml</span>
+          <span class="toolbar-spacer"></span>
+          <button class="btn btn-run" onclick="runCode('ex1-ocaml')">▶ Simuler</button>
+          <button class="btn btn-dl" onclick="downloadCode('ex1-ocaml', 'recherche.ml')">↓ .ml</button>
+          <button class="btn btn-reset" onclick="resetCode('ex1-ocaml', 'ex1ocaml')">↺ Reset</button>
+        </div>
+        <textarea class="code-editor" id="ex1-ocaml-editor" spellcheck="false">(* recherche_seq : 'a array -> 'a -> bool
+   Précondition  : néant (tableau quelconque)
+   Postcondition : true ssi val ∈ t
+
+   Invariant  : val ∉ t[0..i-1]
+   Variant    : Array.length t - i *)
+
+let recherche_seq t val_ =
+  let n = Array.length t in
+  let i = ref 0 in
+  while !i < n && t.(!i) <> val_ do
+    incr i
+    (* Variant : n - !i a décru, Invariant : val ∉ t[0.. !i-1] *)
+  done;
+  !i < n
+
+(* Version récursive (style fonctionnel) *)
+let rec recherche_rec t val_ i =
+  if i >= Array.length t then false
+  else if t.(i) = val_ then true
+  else recherche_rec t val_ (i + 1)
+
+let () =
+  let tab = [| 4; 7; 2; 9; 1; 5 |] in
+  Printf.printf "Recherche de 9 : %b\n" (recherche_seq tab 9);
+  Printf.printf "Recherche de 3 : %b\n" (recherche_seq tab 3);
+  Printf.printf "Récursif de 7  : %b\n" (recherche_rec tab 7 0)</textarea>
+        <div class="code-output" id="ex1-ocaml-output">
+          <div class="output-label">sortie simulée</div>
+          <div class="output-content"></div>
+        </div>
+      </div>
+
+      <!-- Exemple 2: Précision des flottants -->
+      <h3 style="margin-top:28px;">② Problèmes de précision flottante</h3>
+      <p>Illustration de la non-associativité et des erreurs d'arrondi.</p>
+
+      <div id="ex2-tabs" class="code-tabs">
+        <button class="code-tab active-c" onclick="switchTab('ex2', 'c', this)">C</button>
+        <button class="code-tab" onclick="switchTab('ex2', 'ocaml', this)">OCaml</button>
+      </div>
+
+      <div id="ex2-c" class="code-panel active active-c-panel">
+        <div class="code-toolbar">
+          <span class="lang-badge lang-c">C99</span>
+          <span class="toolbar-spacer"></span>
+          <button class="btn btn-run" onclick="runCode('ex2-c')">▶ Simuler</button>
+          <button class="btn btn-dl" onclick="downloadCode('ex2-c', 'flottants.c')">↓ .c</button>
+          <button class="btn btn-reset" onclick="resetCode('ex2-c', 'ex2c')">↺ Reset</button>
+        </div>
+        <textarea class="code-editor" id="ex2-c-editor" spellcheck="false">#include <stdio.h>
+#include <math.h>
+#include <stdbool.h>
+
+/* ── Epsilon de comparaison ── */
+#define EPSILON 1e-9
+
+bool approx_egal(double a, double b) {
+    return fabs(a - b) < EPSILON;
+}
+
+int main(void) {
+    /* Non-associativité */
+    double a = 1e15, b = -1e15, c = 1.0;
+    printf("(a+b)+c = %.17g\n", (a + b) + c); /* attendu : 1.0 */
+    printf("a+(b+c) = %.17g\n", a + (b + c)); /* peut différer ! */
+
+    /* Comparaison naïve vs correcte */
+    double x = 0.1 + 0.2;
+    printf("\n0.1 + 0.2 == 0.3 ?          %s  (MAUVAIS)\n",
+           (x == 0.3) ? "true" : "false");
+    printf("|0.1+0.2 - 0.3| < ε ?       %s  (CORRECT)\n",
+           approx_egal(x, 0.3) ? "true" : "false");
+
+    /* Somme de petits termes : instabilité numérique */
+    double somme = 0.0;
+    for (int i = 0; i < 1000; i++)
+        somme += 0.001;           /* devrait valoir 1.0 */
+    printf("\n1000 × 0.001  = %.17g\n", somme);
+    printf("Erreur        = %.3e\n", fabs(somme - 1.0));
+    return 0;
+}</textarea>
+        <div class="code-output" id="ex2-c-output">
+          <div class="output-label">sortie simulée</div>
+          <div class="output-content"></div>
+        </div>
+      </div>
+
+      <div id="ex2-ocaml" class="code-panel active-ocaml-panel">
+        <div class="code-toolbar">
+          <span class="lang-badge lang-ocaml">OCaml</span>
+          <span class="toolbar-spacer"></span>
+          <button class="btn btn-run" onclick="runCode('ex2-ocaml')">▶ Simuler</button>
+          <button class="btn btn-dl" onclick="downloadCode('ex2-ocaml', 'flottants.ml')">↓ .ml</button>
+          <button class="btn btn-reset" onclick="resetCode('ex2-ocaml', 'ex2ocaml')">↺ Reset</button>
+        </div>
+        <textarea class="code-editor" id="ex2-ocaml-editor" spellcheck="false">let epsilon = 1e-9
+
+let approx_egal a b = Float.abs (a -. b) < epsilon
+
+let () =
+  (* Non-associativité *)
+  let a = 1e15 and b = -1e15 and c = 1.0 in
+  Printf.printf "(a+.b)+.c = %.17g\n" ((a +. b) +. c);
+  Printf.printf "a+.(b+.c) = %.17g\n" (a +. (b +. c));
+
+  (* Comparaison *)
+  let x = 0.1 +. 0.2 in
+  Printf.printf "\n0.1 +. 0.2 = 0.3 ?         %b  (MAUVAIS)\n"  (x = 0.3);
+  Printf.printf "|0.1+0.2 - 0.3| < ε ?       %b  (CORRECT)\n" (approx_egal x 0.3);
+
+  (* Accumulation *)
+  let somme = ref 0.0 in
+  for _ = 1 to 1000 do somme := !somme +. 0.001 done;
+  Printf.printf "\n1000 × 0.001 = %.17g\n" !somme;
+  Printf.printf "Erreur       = %.3e\n"    (Float.abs (!somme -. 1.0))</textarea>
+        <div class="code-output" id="ex2-ocaml-output">
+          <div class="output-label">sortie simulée</div>
+          <div class="output-content"></div>
+        </div>
+      </div>
+
+      <!-- Exemple 3: Tri par insertion + complexité -->
+      <h3 style="margin-top:28px;">③ Tri par insertion — Variant &amp; Invariant + Complexité</h3>
+
+      <div id="ex3-tabs" class="code-tabs">
+        <button class="code-tab active-c" onclick="switchTab('ex3', 'c', this)">C</button>
+        <button class="code-tab" onclick="switchTab('ex3', 'ocaml', this)">OCaml</button>
+      </div>
+
+      <div id="ex3-c" class="code-panel active active-c-panel">
+        <div class="code-toolbar">
+          <span class="lang-badge lang-c">C99</span>
+          <span class="toolbar-spacer"></span>
+          <button class="btn btn-run" onclick="runCode('ex3-c')">▶ Simuler</button>
+          <button class="btn btn-dl" onclick="downloadCode('ex3-c', 'tri_insertion.c')">↓ .c</button>
+          <button class="btn btn-reset" onclick="resetCode('ex3-c', 'ex3c')">↺ Reset</button>
+        </div>
+        <textarea class="code-editor" id="ex3-c-editor" spellcheck="false">#include <stdio.h>
+
+/*
+ * tri_insertion : trie t[0..n-1] par ordre croissant
+ *
+ * Invariant externe (boucle i) :
+ *   t[0..i-1] est trié AND contient les mêmes éléments qu'initialement
+ * Variant externe : n - i
+ *
+ * Complexité : O(n²) pire cas (tableau trié en sens inverse)
+ *              O(n)  meilleur cas (tableau déjà trié)
+ */
+void tri_insertion(int t[], int n) {
+    for (int i = 1; i < n; i++) {
+        int cle = t[i];
+        int j = i - 1;
+        /* Invariant interne : t[j+1..i] >= cle et t[j+1..i] sont triés */
+        while (j >= 0 && t[j] > cle) {
+            t[j + 1] = t[j];
+            j--;
+        }
+        t[j + 1] = cle;
+        /* t[0..i] est maintenant trié */
+    }
+}
+
+void affiche(int t[], int n) {
+    printf("[");
+    for (int i = 0; i < n; i++)
+        printf(i < n-1 ? "%d, " : "%d", t[i]);
+    printf("]\n");
+}
+
+int main(void) {
+    int t[] = {5, 2, 8, 1, 9, 3, 7, 4, 6};
+    int n = 9;
+    printf("Avant  : "); affiche(t, n);
+    tri_insertion(t, n);
+    printf("Après  : "); affiche(t, n);
+    return 0;
+}</textarea>
+        <div class="code-output" id="ex3-c-output">
+          <div class="output-label">sortie simulée</div>
+          <div class="output-content"></div>
+        </div>
+      </div>
+
+      <div id="ex3-ocaml" class="code-panel active-ocaml-panel">
+        <div class="code-toolbar">
+          <span class="lang-badge lang-ocaml">OCaml</span>
+          <span class="toolbar-spacer"></span>
+          <button class="btn btn-run" onclick="runCode('ex3-ocaml')">▶ Simuler</button>
+          <button class="btn btn-dl" onclick="downloadCode('ex3-ocaml', 'tri_insertion.ml')">↓ .ml</button>
+          <button class="btn btn-reset" onclick="resetCode('ex3-ocaml', 'ex3ocaml')">↺ Reset</button>
+        </div>
+        <textarea class="code-editor" id="ex3-ocaml-editor" spellcheck="false">(* tri_insertion : int array -> unit
+   Trie le tableau en place (style impératif OCaml)
+   Invariant : t[0..i-1] trié après i itérations
+   Complexité : O(n²) pire cas, O(n) meilleur cas *)
+
+let tri_insertion t =
+  let n = Array.length t in
+  for i = 1 to n - 1 do
+    let cle = t.(i) in
+    let j = ref (i - 1) in
+    while !j >= 0 && t.(!j) > cle do
+      t.(!j + 1) <- t.(!j);
+      decr j
+    done;
+    t.(!j + 1) <- cle
+    (* Invariant : t[0..i] est trié *)
+  done
+
+(* Version purement fonctionnelle sur les listes *)
+let rec insert x = function
+  | [] -> [x]
+  | h :: t when x <= h -> x :: h :: t
+  | h :: t -> h :: insert x t
+
+let tri_insertion_lst lst =
+  List.fold_left (fun acc x -> insert x acc) [] lst
+
+let () =
+  let t = [| 5; 2; 8; 1; 9; 3; 7; 4; 6 |] in
+  Printf.printf "Avant  : %s\n"
+    (String.concat ", " (Array.to_list t |> List.map string_of_int));
+  tri_insertion t;
+  Printf.printf "Après  : %s\n"
+    (String.concat ", " (Array.to_list t |> List.map string_of_int));
+  let lst = [5; 2; 8; 1; 9; 3] in
+  Printf.printf "Liste  : %s\n"
+    (String.concat ", " (List.map string_of_int (tri_insertion_lst lst)))</textarea>
+        <div class="code-output" id="ex3-ocaml-output">
+          <div class="output-label">sortie simulée</div>
+          <div class="output-content"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       SECTION 4 : QUIZ
+  ════════════════════════════════════════════════ -->
+  <div class="section-card" id="card4">
+    <div class="section-header" onclick="toggleCard('card4')">
+      <div class="section-number">04</div>
+      <div class="section-title">Auto-évaluation — Questions de cours</div>
+      <div class="section-chevron"></div>
+    </div>
+    <div class="section-body">
+
+      <!-- TIMER BAR -->
+      <div class="timer-bar" id="timerBar">
+        <div class="timer-display">
+          <span class="timer-icon">⏱</span>
+          <span class="timer-digits" id="timerDigits">00:00</span>
+        </div>
+        <div class="timer-controls">
+          <button class="btn-timer" id="btnPause" onclick="timerToggle()" title="Pause / Reprendre">⏸ Pause</button>
+          <button class="btn-timer" onclick="timerReset()" title="Réinitialiser">↺ Reset</button>
+          <button class="btn-timer" onclick="timerToggleVisible()" id="btnVisibility" title="Masquer/Afficher">👁 Masquer</button>
+        </div>
+      </div>
+
+      <!-- QUIZ CONTROLS -->
+      <div class="quiz-controls-top">
+        <div class="quiz-meta" id="quizMeta">10 questions — tirage aléatoire</div>
+        <button class="btn-new-quiz" onclick="generateQuiz()">🔀 Nouveau QCM</button>
+      </div>
+
+      <!-- QUIZ CONTAINER -->
+      <div id="quizArea"></div>
+
+      <!-- SCORE PANEL (hidden until finished) -->
+      <div class="score-panel" id="scorePanel" style="display:none;">
+        <div class="score-label">Score final</div>
+        <div class="score-value" id="scoreValue">—</div>
+        <div class="score-time" id="scoreTime"></div>
+        <button class="btn-new-quiz" onclick="generateQuiz()" style="margin-top:16px;">🔀 Nouveau QCM</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       SECTION 5 : CONTACT
+  ════════════════════════════════════════════════ -->
+  <div class="section-card" id="card5">
+    <div class="section-header" onclick="toggleCard('card5')">
+      <div class="section-number">05</div>
+      <div class="section-title">Contact &amp; Prise de rendez-vous</div>
+      <div class="section-chevron"></div>
+    </div>
+    <div class="section-body">
+      <p style="margin-top:14px; margin-bottom:24px;">Scannez le QR code correspondant à votre profil ou cliquez sur le lien pour accéder au formulaire ou réserver un créneau.</p>
+
+      <div class="contact-grid" id="contactGrid">
+        <div class="contact-card">
+          <div class="contact-icon">📋</div>
+          <div class="contact-title">Formulaire de retour</div>
+          <div class="contact-desc">Donnez votre avis sur le cours, signalez une erreur ou posez une question.</div>
+          <img class="qr-canvas" src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&color=000000&bgcolor=ffffff&data=https%3A%2F%2Fdocs.google.com%2Fforms%2Fd%2Fe%2F1FAIpQLSfiOvJG1wicFQY8EQufqy5YxGgTPSFPxdyb-OAtk95SUGxWFA%2Fviewform" alt="QR Google Forms" width="160" height="160" loading="lazy">
+          <a class="contact-link" href="https://docs.google.com/forms/d/e/1FAIpQLSfiOvJG1wicFQY8EQufqy5YxGgTPSFPxdyb-OAtk95SUGxWFA/viewform" target="_blank">Google Forms ↗</a>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon">🎓</div>
+          <div class="contact-title">Élèves — 30 min</div>
+          <div class="contact-desc">Réservez un créneau individuel de 30 minutes pour un point pédagogique.</div>
+          <img class="qr-canvas" src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&color=000000&bgcolor=ffffff&data=https%3A%2F%2Fcalendly.com%2Fdidaskalosmanthanon%2F30min" alt="QR Calendly élèves" width="160" height="160" loading="lazy">
+          <a class="contact-link" href="https://calendly.com/didaskalosmanthanon/30min" target="_blank">Calendly ↗</a>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon">🏫</div>
+          <div class="contact-title">Professeurs — 45 min</div>
+          <div class="contact-desc">Appel professionnel : formation, collaboration ou partenariat pédagogique.</div>
+          <img class="qr-canvas" src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&color=000000&bgcolor=ffffff&data=https%3A%2F%2Fcalendly.com%2Fdidaskalosmanthanon%2Fappel-pro-formation-ou-collaboration-45-min" alt="QR Calendly profs" width="160" height="160" loading="lazy">
+          <a class="contact-link" href="https://calendly.com/didaskalosmanthanon/appel-pro-formation-ou-collaboration-45-min" target="_blank">Calendly ↗</a>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon">👨‍👩‍👧</div>
+          <div class="contact-title">Parents — 15 min</div>
+          <div class="contact-desc">Présentation de l'outil et point sur le suivi de votre enfant.</div>
+          <img class="qr-canvas" src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&color=000000&bgcolor=ffffff&data=https%3A%2F%2Fcalendly.com%2Fdidaskalosmanthanon%2Fpoint-parents-presentation-de-l-outil-15-min" alt="QR Calendly parents" width="160" height="160" loading="lazy">
+          <a class="contact-link" href="https://calendly.com/didaskalosmanthanon/point-parents-presentation-de-l-outil-15-min" target="_blank">Calendly ↗</a>
+        </div>
+      </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /page -->
+
+<script src="script.js"></script>
+</body>
+</html>
